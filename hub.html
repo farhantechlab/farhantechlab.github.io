@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice Bridge Invite - Farhan Tech Lab</title>
+<meta name="description" content="Open your Voice Bridge room or hub invite, or download Voice Bridge for Android.">
+<style>
+body{font-family:system-ui,Arial,sans-serif;margin:0;background:radial-gradient(circle at top,#0e4d64 0,#07151f 55%);color:#f4f8f7;line-height:1.6;text-align:center}
+main{max-width:760px;margin:auto;padding:32px 20px 56px}
+h1{color:#f2c94c;font-size:2.6rem;line-height:1.1;margin:.35em 0}
+a{color:#8fd3ff}
+.button{display:inline-block;background:linear-gradient(90deg,#0b9a72,#1683c7);color:#fff;text-decoration:none;font-weight:800;padding:15px 24px;border-radius:999px;margin:8px;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.card{background:linear-gradient(160deg,#0d2b3d,#0a1f2e);border:1px solid #2b6a8a;border-radius:20px;padding:26px;margin:22px 0;text-align:left}
+:focus{outline:3px solid #f2c94c;outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+<h1 id="title">Voice Bridge Invite</h1>
+<section class="card">
+<p id="message">You have been invited to Voice Bridge, a voice chat app made specially for visually impaired people, by Farhan Tech Lab.</p>
+<p id="status" role="status">Opening Voice Bridge. If the app does not open, tap Open in Voice Bridge below.</p>
+<p>
+<a class="button" id="openApp" href="https://farhantechlab.github.io/">Open in Voice Bridge</a>
+<a class="button" href="https://github.com/farhangssb-create/Voice-Bridge-Releases/releases/latest/download/Voice-Bridge.apk">Download Voice Bridge for Android</a>
+</p>
+<p>If Voice Bridge is not installed yet, download and install it first, sign in, then tap your invite link again. A room link joins the room directly. A hub link opens the hub with a Join option.</p>
+<p><a href="https://farhantechlab.github.io/">Farhan Tech Lab home page</a></p>
+</section>
+</main>
+<script>
+(function () {
+  var parts = window.location.pathname.split('/').filter(function (x) { return x; });
+  var params = new URLSearchParams(window.location.search);
+  var kind = '', code = '';
+  if (parts.length >= 2 && (parts[0] === 'room' || parts[0] === 'hub' || parts[0] === 'group')) {
+    kind = parts[0] === 'room' ? 'room' : 'group';
+    code = decodeURIComponent(parts[1]);
+  } else if (params.get('room')) { kind = 'room'; code = params.get('room'); }
+  else if (params.get('hub') || params.get('group')) { kind = 'group'; code = params.get('hub') || params.get('group'); }
+  else if (/room\.html$/.test(window.location.pathname) && params.get('id')) { kind = 'room'; code = params.get('id'); }
+  else if (/hub\.html$/.test(window.location.pathname) && params.get('id')) { kind = 'group'; code = params.get('id'); }
+  var title = document.getElementById('title');
+  var message = document.getElementById('message');
+  var status = document.getElementById('status');
+  var openApp = document.getElementById('openApp');
+  if (!kind || !/^[A-Za-z0-9_-]{1,128}$/.test(code)) {
+    title.textContent = 'Page not found';
+    message.textContent = 'This page was not found on the Farhan Tech Lab website.';
+    status.textContent = 'You can download Voice Bridge below, or go to the Farhan Tech Lab home page.';
+    openApp.textContent = 'Farhan Tech Lab home page';
+    openApp.href = 'https://farhantechlab.github.io/';
+    return;
+  }
+  if (kind === 'room') {
+    title.textContent = 'Join the Voice Bridge Room';
+    message.textContent = 'You have been invited to join a live Voice Bridge voice room. Open the app to join the room directly.';
+  } else {
+    title.textContent = 'Join the Voice Bridge Hub';
+    message.textContent = 'You have been invited to join a Voice Bridge hub. Open the app, then tap Join Hub.';
+  }
+  var appLink = 'voicebridge://' + kind + '/' + encodeURIComponent(code);
+  if (/Android/i.test(navigator.userAgent)) {
+    appLink = 'intent://' + kind + '/' + encodeURIComponent(code) +
+      '#Intent;scheme=voicebridge;package=com.farhantechlab.voicebridge;' +
+      'S.browser_fallback_url=' + encodeURIComponent('https://farhantechlab.github.io/') + ';end';
+  }
+  openApp.href = appLink;
+  // App installed ho to seedha khule; na ho to ye page download batata hai.
+  setTimeout(function () { window.location.href = appLink; }, 400);
+})();
+</script>
+</body>
+</html>
