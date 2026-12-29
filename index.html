@@ -139,7 +139,7 @@ footer{margin-top:3rem;color:#c8d8dc}
 </footer>
 </main>
 <script>
-fetch('https://api.github.com/repos/farhangssb-create/Voice-Bridge-Releases/releases/latest').then(r=>r.json()).then(d=>{document.getElementById('version').textContent='Latest version: '+(d.tag_name||'');let n=0;(d.assets||[]).forEach(a=>n+=a.download_count||0);document.getElementById('downloads').textContent='Downloads of the latest version: '+n;}).catch(()=>{document.getElementById('version').textContent='Latest version: see the download button above.';document.getElementById('downloads').textContent='';});
+fetch('https://api.github.com/repos/farhangssb-create/Voice-Bridge-Releases/releases?per_page=100').then(r=>r.json()).then(d=>{document.getElementById('version').textContent='Latest version: '+((d[0]&&d[0].tag_name)||'');let n=0;(d||[]).forEach(rel=>(rel.assets||[]).forEach(a=>n+=a.download_count||0));document.getElementById('downloads').textContent='Total downloads: '+n;}).catch(()=>{document.getElementById('version').textContent='Latest version: see the download button above.';document.getElementById('downloads').textContent='';});
 </script>
 <script>
 document.getElementById('font-btn').onclick=()=>{document.body.style.fontSize=document.body.style.fontSize=='125%'?'100%':'125%';};
