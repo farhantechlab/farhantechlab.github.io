@@ -58,6 +58,50 @@ footer{margin-top:3rem;color:#c8d8dc}
 <p>Farhan Tech Lab builds accessible technology for visually impaired people in Pakistan and around the world.</p>
 </section>
 
+<section class="card" aria-labelledby="preview">
+<h2 id="preview">App Preview</h2>
+<img src="logo.webp" alt="Voice Bridge premium logo with a golden bridge and microphone" width="220" height="220" style="border-radius:32px">
+<p>Voice Rooms, Private Chats, Hubs, Friends and Home Posts, all designed for screen readers.</p>
+</section>
+
+<section class="card" aria-labelledby="demo">
+<h2 id="demo">Listen to the Demo</h2>
+<p>Press play to hear what Voice Bridge is.</p>
+<audio controls src="demo.mp3">Your browser does not support audio.</audio>
+</section>
+
+<section class="card" aria-labelledby="latest">
+<h2 id="latest">Latest Version and Downloads</h2>
+<p id="version">Latest version: checking...</p>
+<p id="downloads">Downloads: checking...</p>
+</section>
+
+<section class="card" aria-labelledby="voices">
+<h2 id="voices">What People Say</h2>
+<p>Voice Bridge is being tested with visually impaired users. Their feedback shapes every update.</p>
+</section>
+
+<section class="card" aria-labelledby="faq">
+<h2 id="faq">Questions and Answers</h2>
+<h3>Is Voice Bridge free?</h3><p>Yes, Voice Bridge is free to download and use.</p>
+<h3>Who is Voice Bridge for?</h3><p>Voice Bridge is made specially for visually impaired people, and everyone is welcome.</p>
+<h3>How do I update?</h3><p>Open Voice Bridge and use Check for Updates, or download again from this website.</p>
+</section>
+
+<section class="card" aria-labelledby="news">
+<h2 id="news">Tech News</h2>
+<p>China has submitted a draft Artificial Intelligence Law to its top legislature for a first reading. This is still only a draft, not yet law.</p>
+</section>
+
+<section class="card" aria-labelledby="contact">
+<h2 id="contact">Send Us a Message</h2>
+<form action="mailto:FarhanTechLab955@gmail.com" method="post" enctype="text/plain">
+<p><label>Your name<br><input name="name" required></label></p>
+<p><label>Your message<br><textarea name="message" rows="5" required></textarea></label></p>
+<p><button type="submit">Send Message</button></p>
+</form>
+</section>
+
 <section class="card" aria-labelledby="connect">
 <h2 id="connect">Connect With Us</h2>
 <p><a href="https://t.me/FarhanTechLab">Farhan Tech Lab on Telegram</a></p>
@@ -70,5 +114,8 @@ footer{margin-top:3rem;color:#c8d8dc}
 <p>Made in Rajanpur, Punjab, Pakistan</p>
 </footer>
 </main>
+<script>
+fetch('https://api.github.com/repos/farhangssb-create/Voice-Bridge-Releases/releases/latest').then(r=>r.json()).then(d=>{document.getElementById('version').textContent='Latest version: '+(d.tag_name||'');let n=0;(d.assets||[]).forEach(a=>n+=a.download_count||0);document.getElementById('downloads').textContent='Downloads of the latest version: '+n;}).catch(()=>{document.getElementById('version').textContent='Latest version: see the download button above.';document.getElementById('downloads').textContent='';});
+</script>
 </body>
 </html>
