@@ -26,7 +26,7 @@ footer{margin-top:3rem;color:#c8d8dc}
 
 <section class="card" data-page="voice-bridge" aria-labelledby="latest">
 <h2 id="latest">Latest Version</h2>
-<p id="version">Latest version: checking...</p>
+<p id="version">Latest version: v1.1...</p>
 <p>App size: 15.9 MB</p>
 <p><a class="button" href="https://github.com/farhangssb-create/Voice-Bridge-Releases/releases/latest/download/Voice-Bridge.apk">Download Voice Bridge for Android</a></p></section>
 <nav aria-label="Website menu">
@@ -170,7 +170,7 @@ footer{margin-top:3rem;color:#c8d8dc}
 </footer>
 </main>
 <script>
-fetch('https://api.github.com/repos/farhangssb-create/Voice-Bridge-Releases/releases?per_page=100').then(r=>r.json()).then(d=>{document.getElementById('version').textContent='Latest version: '+((d[0]&&d[0].tag_name)||'');}).catch(()=>{document.getElementById('version').textContent='Latest version: see the download button above.';});
+fetch('https://raw.githubusercontent.com/farhangssb-create/Voice-Bridge-Releases/main/version.json').then(r=>r.json()).then(d=>{document.getElementById('version').textContent='Latest version: '+(('v'+d.versionName)||'');}).catch(()=>{document.getElementById('version').textContent='Latest version: see the download button above.';});
 </script>
 <script>
 const pages=['home','apps','voice-bridge','news','videos','contact'];
